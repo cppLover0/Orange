@@ -1,8 +1,0 @@
-{
-    "name": "gsettings-desktop-schemas",
-    "version": "42.9",
-    "deps": ["base-libs", "xorg-libs", "glib-2.0", "dconf"],
-    "url": "https://github.com/GNOME/gsettings-desktop-schemas/archive/refs/tags/42.0.tar.gz",
-    "should_patch": false,
-    "use_orange_prefix": true
-}

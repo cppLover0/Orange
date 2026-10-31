@@ -1,4 +1,0 @@
-
-namespace modules {
-    void init();
-}

@@ -1,8 +1,0 @@
-{
-    "name": "zstd",
-    "version": "recent",
-    "deps": ["base-libs"],
-    "url": "git:https://github.com/facebook/zstd.git",
-    "should_patch": false,
-    "use_orange_prefix": true
-}

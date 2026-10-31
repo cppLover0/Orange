@@ -1,9 +1,0 @@
-{
-    "name": "glib-2.0-introspection",
-    "version": "2.86.5",
-    "deps": ["base-libs", "libpcre2", "libffi", "gobject-introspection"],
-    "url": "package:glib-2.0",
-    "should_patch": false,
-    "use_orange_prefix": true,
-    "comment": "glib-2.0 but with introspection compiled"
-}

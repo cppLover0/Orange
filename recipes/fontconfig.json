@@ -1,8 +1,0 @@
-{
-    "name": "fontconfig",
-    "version": "2.18.3",
-    "deps": ["base-libs", "bash"],
-    "url": "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.3/fontconfig-2.18.3.tar.gz",
-    "should_patch": false,
-    "use_orange_prefix": true
-}

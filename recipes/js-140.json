@@ -1,9 +1,0 @@
-{
-    "name": "js-140",
-    "version": "140.11.0",
-    "deps": ["base-libs", "bash", "firefox"], 
-    "url": "package:firefox",
-    "should_patch": false,
-    "use_orange_prefix": true,
-    "comment": "will use firefox deps"
-}

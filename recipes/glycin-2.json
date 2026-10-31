@@ -1,8 +1,0 @@
-{
-    "name": "glycin-2",
-    "version": "2.1.1",
-    "deps": ["base-libs", "gtk3", "librsvg"],
-    "url": "https://github.com/GNOME/glycin/archive/refs/tags/2.1.1.tar.gz",
-    "should_patch": false,
-    "use_orange_prefix": true
-}
