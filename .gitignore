@@ -1,0 +1,9 @@
+gnu-efi-src
+build
+*.iso
+a.out
+orange-kernel
+.chariot.toml
+.chariot-cache
+.chariot-rootfs
+rootfs

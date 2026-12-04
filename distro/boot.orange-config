@@ -1,0 +1,3 @@
+kernel: /boot/orange-kernel
+cmdline:meow meow
+limit_framebuffer: 0

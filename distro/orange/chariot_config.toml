@@ -1,0 +1,10 @@
+lua_root = "chariot.lua"
+target_prefix = "/usr"
+global_native_packages = ["build-essential", "nasm"]
+
+[global_environment_variables]
+LC_ALL = "C"
+
+[rootfs]
+version = "debian/20260901T000000Z"
+hash = "e6775656286e7970dbc780a5d3c05da2e53ef22b72b2dfbeadc97674c1101cdb"
