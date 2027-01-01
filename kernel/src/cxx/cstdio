@@ -1,0 +1,9 @@
+#pragma once
+
+#include <stdarg.h>
+#include <cstdint>
+
+namespace std {
+    int vsnprintf(char* buffer, std::size_t buf_size, const char* fmt, va_list vlist);
+    void printf(const char* fmt, ...);
+};

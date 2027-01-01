@@ -52,4 +52,4 @@ enum ELF_Type {
     PT_HIPROC=0x7FFFFFFF  //reserved
 };
 
-o_uint64_t load_binary(o_uint32_t cr3, void* file, o_uint64_t* out_phys, o_uint64_t* out_virt);
+o_uint64_t load_binary(o_uint32_t cr3, void* file, o_uint64_t* out_phys, o_uint64_t* out_virt, o_uint64_t* out_kernel_size);

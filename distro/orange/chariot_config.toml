@@ -1,6 +1,6 @@
 lua_root = "chariot.lua"
 target_prefix = "/usr"
-global_native_packages = ["build-essential", "nasm"]
+global_native_packages = ["build-essential", "nasm", "cargo", "rustc", "curl"]
 
 [global_environment_variables]
 LC_ALL = "C"

@@ -6,7 +6,7 @@ efi_image ?= loaders/efistub/build/bootx64.efi
 ovmf_dir = build/ovmf
 ovmf_fd  = $(ovmf_dir)/OVMF.fd
 ovmf_url = https://retrage.github.io/edk2-nightly/bin/RELEASEX64_OVMF.fd
-qemu_flags = -m 1G -M q35 -no-reboot -serial stdio -d int -enable-kvm -cpu host
+qemu_flags = -m 1G -M q35 -no-reboot -serial stdio -d int -no-shutdown -enable-kvm -cpu host
 
 qemu = qemu-system-$(ARCH)
 

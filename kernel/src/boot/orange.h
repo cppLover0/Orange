@@ -75,7 +75,7 @@ typedef struct [[gnu::packed]] orange_framebuffer {
 
 #if defined(__x86_64__)
 
-typedef struct [[gnu::packed]] orange_pat_info {
+struct [[gnu::packed]] orange_pat_info {
     int wb_pos; // (0x6ull << wb_pos)
     int wt_pos;
     int uc_minus_pos;
@@ -83,8 +83,10 @@ typedef struct [[gnu::packed]] orange_pat_info {
     int wp_pos;
     int wc_pos;
 
-    int wc_paging_flags;
-    int wc_paging_flags_2mb;
+    o_uint64_t wc_paging_flags;
+    o_uint64_t wc_paging_flags_2mb;
+
+    o_uint64_t nc_paging_flags;
 };
 
 #endif
@@ -95,7 +97,7 @@ typedef enum : int {
     orange_module_other = 2   
 } orange_module_type_t;
 
-typedef struct [[gnu::packed]] orange_module {  
+struct [[gnu::packed]] orange_module {  
     void* base;
     char* file_path;
     o_uint64_t phys;
@@ -120,6 +122,7 @@ typedef struct [[gnu::packed]] orange_bootloader_info {
 
     o_uintptr_t kernel_physical_address; 
     o_uintptr_t kernel_virtual_address; // usually 0xffffffff80000000 but loader can change it
+    o_uintptr_t kernel_memory_size;
     o_uintptr_t hhdm;
     o_uint64_t rsdp;
 } orange_bootloader_info_t;

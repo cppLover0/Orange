@@ -3,7 +3,7 @@
 #include <string.h>
 #include <paging.h>
 
-o_uint64_t load_binary(o_uint32_t cr3, void* file, o_uint64_t* out_phys, o_uint64_t* out_virt) {
+o_uint64_t load_binary(o_uint32_t cr3, void* file, o_uint64_t* out_phys, o_uint64_t* out_virt, o_uint64_t* out_kernel_size) {
     elfheader_t* head = (elfheader_t*)file;
     elfprogramheader_t* current_head = NULL;
     o_uint64_t elf_base = 0xffffffffffffffff;
@@ -30,6 +30,8 @@ o_uint64_t load_binary(o_uint32_t cr3, void* file, o_uint64_t* out_phys, o_uint6
     }
 
     size = ALIGNUP(size, (2 * 1024 * 1024));
+
+    *out_kernel_size = size + (2 * 1024 * 1024);
     o_uint64_t raw_phys = (o_uint64_t)allocate_kernel_and_modules_memory(size + (2 * 1024 * 1024));
     o_uint64_t phys = ALIGNUP(raw_phys, (2 * 1024 * 1024));
 

@@ -43,6 +43,9 @@ orange_framebuffer_t* init_fb(EFI_HANDLE image, int should_limit_fb) {
         return NULL;
     }
 
+    if(handle_count == 0)
+        return NULL;
+
     Print(L"found framebuffers: %d\n", handle_count);
 
     orange_framebuffer_t* head = NULL;
@@ -120,6 +123,12 @@ orange_framebuffer_t* init_fb(EFI_HANDLE image, int should_limit_fb) {
             continue;
         }
 
+        EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE* mode = gop->Mode;
+        EFI_GRAPHICS_OUTPUT_MODE_INFORMATION* info = mode->Info;
+
+        if(info->PixelFormat == PixelBltOnly)
+            continue;
+
         if(unique_fb_count < 32) {
             fbs[unique_fb_count++] = gop->Mode->FrameBufferBase;
         }
@@ -135,8 +144,8 @@ orange_framebuffer_t* init_fb(EFI_HANDLE image, int should_limit_fb) {
         new_fb->base = gop->Mode->FrameBufferBase;
         new_fb->size = gop->Mode->FrameBufferSize;
         
-        EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE *mode = gop->Mode;
-        EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *info = mode->Info;
+        mode = gop->Mode;
+        info = mode->Info;
 
         new_fb->width = info->HorizontalResolution;
         new_fb->height = info->VerticalResolution;
@@ -179,6 +188,9 @@ orange_framebuffer_t* init_fb(EFI_HANDLE image, int should_limit_fb) {
         new_fb->next = head;
         head = new_fb;
     }
+
+    if(unique_fb_count == 0)
+        return NULL;
 
     return head;
 }

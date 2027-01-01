@@ -1,0 +1,34 @@
+proj "Orange kernel"
+
+opt display_menu(null) -> menu {
+    display: "Graphics"
+}
+
+opt FLANTERM(bool) {
+    display: "Kernel fb console (flanterm)"
+    default: false
+    within: display_menu
+}
+
+opt memory_menu(null) -> menu {
+    display: "Memory"
+}
+
+opt PMM_BUDDY(bool) {
+    display: "Buddy allocator"
+    default: true
+    within: memory_menu
+}
+
+opt BUDDY_MAX_LEVEL(int) {
+    display: "Maximum buddy allocator level"
+    default: 11
+    within: memory_menu
+    depends: [PMM_BUDDY]
+}
+
+opt HEAP_FREELIST(bool) {
+    display: "Freelist allocator (heap)"
+    default: true
+    within: memory_menu
+}

@@ -1,0 +1,124 @@
+#pragma once
+
+namespace std {
+    
+    enum class memory_order : int {
+        relaxed = __ATOMIC_RELAXED,
+        acquire = __ATOMIC_ACQUIRE,
+        release = __ATOMIC_RELEASE,
+        consume = __ATOMIC_CONSUME,
+        acq_rel = __ATOMIC_ACQ_REL,
+        seq_cst = __ATOMIC_SEQ_CST
+    };
+
+    #define ATOMIC_FLAG_INIT {}
+
+    inline constexpr auto memory_order_relaxed = memory_order::relaxed;
+    inline constexpr auto memory_order_consume = memory_order::consume;
+    inline constexpr auto memory_order_acquire = memory_order::acquire;
+    inline constexpr auto memory_order_release = memory_order::release;
+    inline constexpr auto memory_order_acq_rel = memory_order::acq_rel;
+    inline constexpr auto memory_order_seq_cst = memory_order::seq_cst;
+
+    inline void atomic_thread_fence(memory_order order) {
+        __atomic_thread_fence((int)order);
+    }
+
+    template<typename T>
+    class atomic {
+    private:
+        alignas(sizeof(T)) T value{};
+    public:
+
+        constexpr atomic() = default;
+        constexpr atomic(T val) : value(val) {}
+
+        atomic(const atomic&) = delete;
+        atomic& operator=(const atomic&) = delete;
+        
+        T load(memory_order order = memory_order::seq_cst) const {
+            return __atomic_load_n(&value, (int)order);
+        }
+
+        void store(T val, memory_order order = memory_order::seq_cst) {
+            __atomic_store_n(&value, val, (int)order);
+        }
+
+        T exchange(T val, memory_order order = memory_order::seq_cst) {
+            return __atomic_exchange_n(&value, val, (int)order);
+        }
+
+        bool compare_exchange_weak(T& expected, T val, memory_order success = memory_order::seq_cst, memory_order failure = memory_order::seq_cst) {
+            return __atomic_compare_exchange_n(&value, &expected, val, true, (int)success, (int)failure);
+        }
+
+        bool compare_exchange_strong(T& expected, T val, memory_order success = memory_order::seq_cst, memory_order failure = memory_order::seq_cst) {
+            return __atomic_compare_exchange_n(&value, &expected, val, false, (int)success, (int)failure);
+        }
+
+        T fetch_add(T i, memory_order order = memory_order::seq_cst) {
+            return __atomic_fetch_add(&value, i, (int)order);
+        }
+
+        T fetch_sub(T i, memory_order order = memory_order::seq_cst) {
+            return __atomic_fetch_sub(&value, i, (int)order);
+        }
+
+        T fetch_or(T i, memory_order order = memory_order::seq_cst) {
+            return __atomic_fetch_or(&value, i, (int)order);
+        }
+
+        T fetch_and(T i, memory_order order = memory_order::seq_cst) {
+            return __atomic_fetch_and(&value, i, (int)order);
+        }
+
+        operator T() const {
+            return load();
+        }
+
+        T operator=(T desired) {
+            store(desired); return desired;
+        }
+
+        T operator++() {
+            return fetch_add(1) + 1;
+        }
+        T operator++(int) {
+            return fetch_add(1);
+        }
+
+        T operator--() {
+            return fetch_sub(1) - 1;
+        }
+
+        T operator--(int) {
+            return fetch_sub(1);
+        }
+
+    };
+
+    class atomic_flag {
+    private:
+        bool flag = false;
+    public:
+
+        constexpr atomic_flag() = default;
+        
+        atomic_flag(const atomic_flag&) = delete;
+        atomic_flag& operator=(const atomic_flag&) = delete;
+
+        bool test_and_set(memory_order order = memory_order::seq_cst) {
+            return __atomic_test_and_set(&flag, (int)order);
+        }
+
+        bool test(memory_order order = memory_order::seq_cst) const {
+            return __atomic_load_n(&flag, (int)order);
+        }
+
+        void clear(memory_order order = memory_order::seq_cst) {
+            __atomic_clear(&flag, (int)order);
+        }
+
+    };
+
+}

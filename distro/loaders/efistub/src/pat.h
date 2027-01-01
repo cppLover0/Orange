@@ -34,5 +34,7 @@ inline static struct orange_pat_info init_pat() {
     pat.wc_paging_flags = (1 << 3) | (1 << 7);
     pat.wc_paging_flags_2mb = (1 << 3) | (1 << 12);
 
+    pat.nc_paging_flags = (1 << 4);
+
     return pat;
 }

@@ -1,0 +1,8 @@
+#pragma once
+
+#include <cstdint>
+
+namespace std {
+    void* malloc(std::size_t len);
+    void free(void* p, std::size_t len);
+};

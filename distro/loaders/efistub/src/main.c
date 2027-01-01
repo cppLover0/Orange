@@ -187,7 +187,8 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
         for(;;);
     }
 
-    o_uint64_t elf_entry = load_binary(cr3, kernel_buffer, &kernel_phys, &kernel_virt);
+    o_uint64_t kernel_memory_size = 0;
+    o_uint64_t elf_entry = load_binary(cr3, kernel_buffer, &kernel_phys, &kernel_virt, &kernel_memory_size);
 
     //Print(L"Kernel %a: base 0x%lx, phys 0x%lx\r\n", kernel_path, kernel_virt, kernel_phys);
 
@@ -202,6 +203,8 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
     boot_info->rsdp = (o_uint64_t)get_rsdp(SystemTable);
     boot_info->kernel_physical_address = kernel_phys;
     boot_info->kernel_virtual_address = kernel_virt;
+    boot_info->kernel_memory_size = kernel_memory_size;
+    
     memcpy(boot_info->loader_name, "efi_stub", sizeof("efi_stub"));    
 
     Print(L"Exiting boot services, bye bye\r\n");
@@ -214,6 +217,8 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
 
     struct orange_pat_info pat = init_pat();
     boot_info->pat_info = pat;
+
+    boot_info->mem_map = *memmap;
 
     orange_memory_map_object_t* current = memmap->head;
 

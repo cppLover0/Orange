@@ -3,6 +3,8 @@ DEFAULT REL
 
 global start_kernel
 
+; 2 mb of this section will be mapped
+
 section .text align=0x200000
 
 small_stack:
